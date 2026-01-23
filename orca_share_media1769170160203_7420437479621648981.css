@@ -1,0 +1,213 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffe6f0; /* soft pink base */
+    color: #4d004d; /* dark purple text for readability */
+    font-family: "Times New Roman", serif;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 10; /* appear above hearts */
+}
+
+.profile-img {
+    width: 180px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid #ff99cc;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    letter-spacing: 2px;
+    color: #ff4da6;
+}
+
+.hero h2 {
+    font-weight: normal;
+    opacity: 0.9;
+    color: #ff99cc;
+}
+
+/* HAMBURGER */
+.hamburger {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 34px;
+    cursor: pointer;
+    z-index: 1200;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    background: #ff4da6;
+    margin: 6px 0;
+    border-radius: 2px;
+    transition: 0.4s ease;
+}
+
+/* MENU OVERLAY */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 230, 240, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+    z-index: 1100;
+}
+
+.menu-overlay.active {
+    transform: translateX(0);
+}
+
+/* MENU LAYOUT */
+.menu-container {
+    display: flex;
+    width: 90%;
+    max-width: 900px;
+    gap: 40px;
+}
+
+/* MENU LIST */
+.menu-list {
+    list-style: none;
+    padding: 0;
+    width: 30%;
+}
+
+.menu-list li {
+    font-size: 1.8rem;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: #d63399;
+}
+
+.menu-list li:hover {
+    letter-spacing: 2px;
+    color: #ff66b3;
+}
+
+/* MENU CONTENT */
+.menu-content {
+    width: 70%;
+    position: relative;
+    color: #4d004d;
+}
+
+.menu-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.menu-section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SKILLS */
+.progress {
+    height: 8px;
+    background: #ffd6e6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress div {
+    height: 100%;
+    background: #ff4da6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .menu-container {
+        flex-direction: column;
+    }
+
+    .menu-list,
+    .menu-content {
+        width: 100%;
+    }
+
+    .menu-list li {
+        font-size: 1.6rem;
+        text-align: center;
+    }
+}
+
+/* HEARTS BACKGROUND */
+.heart-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    background-color: #ff4da6;
+    transform: rotate(45deg);
+    animation: floatHeart linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #ff4da6;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: 10px;
+    top: 0;
+}
+
+/* FLOAT + DRIFT */
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) translateX(0px) rotate(45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) translateX(20px) rotate(45deg);
+    }
+    70% {
+        transform: translateY(30vh) translateX(-15px) rotate(45deg);
+    }
+    100% {
+        transform: translateY(-20vh) translateX(0px) rotate(45deg);
+        opacity: 0;
+    }
+}
